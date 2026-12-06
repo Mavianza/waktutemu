@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WaktuTemu · Jadwal rapat kelompok</title>
+  <style>/*__STYLE__*/</style>
+</head>
+<body>
+  <header class="mast"><div class="frame bar"><strong>WaktuTemu</strong><span>Rapat kelompok · offline</span></div></header>
+  <main class="frame">
+    <div class="intro">
+      <div><h1>Temukan waktu rapat</h1><p>Cocokkan ketersediaan untuk satu pertemuan dalam tujuh hari.</p></div>
+      <button id="example" class="secondary" type="button">Muat contoh fiktif</button>
+    </div>
+    <div class="workspace">
+      <aside class="setup">
+        <form id="plan" novalidate>
+          <h2>Rencana</h2>
+          <label>Judul rapat<input id="title" maxlength="80" required></label>
+          <label>Tanggal awal<input id="start" type="date" min="2000-01-01" max="2100-12-25" required></label>
+          <div class="pair">
+            <label>Durasi<select id="duration"></select></label>
+            <label>Zona semua jam<select id="zone"><option>WIB</option><option>WITA</option><option>WIT</option></select></label>
+          </div>
+          <button class="secondary" id="apply" type="submit">Terapkan rencana</button>
+          <p id="pending" hidden>Perubahan belum diterapkan.</p>
+        </form>
+        <section class="members" aria-labelledby="people">
+          <div class="section-head"><h2 id="people">Peserta <span id="member-count"></span></h2><button id="add" class="secondary" type="button">Tambah</button></div>
+          <p id="member-empty">Tambahkan peserta dan jam kosong mereka.</p>
+          <ul id="member-list"></ul>
+        </section>
+        <div class="filebar">
+          <input id="file" type="file" accept=".json,application/json" hidden>
+          <button id="restore" class="quiet" type="button">Buka JSON</button>
+          <button id="backup" class="quiet" type="button">Simpan JSON</button>
+        </div>
+      </aside>
+      <section class="results" aria-labelledby="options-title">
+        <header class="result-head">
+          <div><h2 id="options-title">Pilihan waktu</h2><p id="result-meta"></p></div>
+          <span id="result-zone"></span>
+        </header>
+        <p id="notice" role="status" aria-live="polite"></p>
+        <div id="filters" class="filters" hidden>
+          <label>Tanggal<select id="filter"></select></label>
+          <label class="check"><input id="near" type="checkbox"> Tampilkan opsi bentrok</label>
+        </div>
+        <div id="empty" class="empty"><p id="empty-title"></p><span id="empty-detail"></span></div>
+        <ol id="slots"></ol>
+        <div id="pager" class="pager" hidden><button id="more" class="secondary" type="button">Tampilkan lebih banyak</button></div>
+      </section>
+    </div>
+  </main>
+  <dialog id="person" aria-labelledby="person-title">
+    <form id="person-form" novalidate>
+      <h2 id="person-title"></h2>
+      <label>Nama peserta<input id="person-name" maxlength="36" required></label>
+      <label class="check"><input id="required" type="checkbox"> Peserta wajib hadir</label>
+      <div class="section-head"><h3>Jam tersedia</h3><button id="add-window" class="secondary" type="button">Tambah rentang</button></div>
+      <p class="small" id="window-help"></p>
+      <div id="windows"></div>
+      <p id="form-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button id="remove-person" class="quiet warn" type="button" hidden>Hapus peserta</button>
+        <div><button id="cancel" class="secondary" type="button">Batal</button><button class="primary" type="submit">Simpan peserta</button></div>
+      </div>
+    </form>
+  </dialog>
+  <script>
+/*__CORE__*/
+/*__APP__*/
+  </script>
+</body>
+</html>

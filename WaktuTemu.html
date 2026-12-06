@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WaktuTemu · Jadwal rapat kelompok</title>
+  <style>:root{color-scheme:light;--ink:#192b3b;--paper:#f5f0e7;--pane:#fffdf8;--line:#cbd4cb;--muted:#496065;--green:#175e4c;--mint:#dfefe4;--risk:#783e29;font:16px/1.42 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}[hidden]{display:none!important}body,h1,h2,h3,p,ul,ol{margin:0}.frame{width:min(1110px,calc(100% - 48px));margin-inline:auto}main{padding-bottom:28px}
+.mast{background:#182f40;color:#f7f6ed}.bar{display:flex;gap:10px;align-items:center;justify-content:space-between;min-height:54px}.bar strong{font-size:1.12rem}.bar span{font-size:.83rem;color:#d5e4de}
+.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:25px 0 19px}.intro h1{font:640 clamp(2rem,4.3vw,3.34rem)/1.04 Georgia,serif;letter-spacing:-.05em}.intro p{color:var(--muted);margin-top:7px;font-size:.93rem}
+button,input,select{font:inherit}button{cursor:pointer;min-height:40px;font-size:.84rem;font-weight:690;border-radius:4px;padding:6px 11px}button:disabled{opacity:.58;cursor:default}:where(button,input,select):focus-visible{outline:3px solid #248167;outline-offset:2px}
+.secondary{color:#244d41;background:var(--pane);border:1px solid #8a9e91}.secondary:not(:disabled):hover,.quiet:hover{background:var(--mint)}.primary{background:var(--green);border:1px solid var(--green);color:white}.primary:hover{background:#104735}.quiet{border:0;background:transparent;color:#235849;text-decoration:underline;text-underline-offset:3px}.warn{color:var(--risk)}
+.workspace{display:grid;grid-template-columns:minmax(260px,310px) minmax(0,1fr);gap:17px;align-items:start}.setup,.results{min-width:0;border:1px solid #aebeb4;background:var(--pane);border-radius:6px;overflow:hidden}
+#plan{display:grid;gap:9px;padding:13px}h2{font-size:1.08rem}h3{font-size:.94rem}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}label{display:grid;gap:4px;min-width:0;font-size:.8rem;font-weight:640}
+input:not([type=checkbox]),select{width:100%;min-width:0;min-height:39px;padding:6px 7px;border:1px solid #96a99e;border-radius:4px;background:#fffefb;color:var(--ink)}label.check{display:flex;align-items:center;gap:7px;min-height:37px}input[type=checkbox]{accent-color:var(--green);width:16px;height:16px}
+#pending,.small,#member-empty{font-size:.79rem;color:var(--muted)}.section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:#ebeee5;border-block:1px solid var(--line)}#member-count{font-size:.8rem;font-weight:550;color:var(--muted)}#member-empty{padding:9px 12px}
+ul,ol{list-style:none;padding:0}.member{width:100%;border:0;border-bottom:1px solid #e2e8dd;border-radius:0;background:none;text-align:left;display:flex;justify-content:space-between;gap:10px;color:var(--ink);overflow-wrap:anywhere}.member:hover{background:#ecf3e9}.member small{font-size:.74rem;color:var(--muted);flex:none}
+.filebar{display:flex;gap:6px;flex-wrap:wrap;padding:4px 6px}
+.result-head{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:13px 15px;background:#182f40;color:#fffaf0}.result-head h2{font-size:1.22rem}.result-head p{color:#d7e4e0;font-size:.8rem;margin-top:3px}.result-head span{font:680 .82rem/1.2 Consolas,monospace;color:#b4ded0;text-align:right;flex:none}
+#notice{padding:8px 14px;color:var(--muted);font-size:.83rem;overflow-wrap:anywhere}#notice:empty{display:none}#notice[data-error=true],#form-error{color:var(--risk);background:#f7eadd;font-weight:650}
+.filters{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 20px;padding:10px 14px;border-block-end:1px solid var(--line)}.filters select{min-width:145px}.filters .check{min-height:40px}
+.empty{min-height:193px;display:grid;align-content:center;gap:5px;padding:22px 15px;background:#eef0e7;text-align:center}.empty p{font:600 1.54rem/1.18 Georgia,serif}.empty span{color:var(--muted);font-size:.83rem}
+.slot{display:grid;grid-template-columns:minmax(158px,1.1fr) minmax(0,1.4fr) auto;align-items:center;gap:12px;padding:10px 13px;border-bottom:1px solid #e0e5db}
+.slot:first-child{background:#edf5ec}.slot[data-conflict=true]{background:#f9eee4}.slot-time{font-size:1.07rem;line-height:1.3;font-weight:730;font-variant-numeric:tabular-nums}.slot p,.slot small{font-size:.78rem;color:var(--muted);overflow-wrap:anywhere}.slot .conflict{color:var(--risk);font-weight:690}.slot button{white-space:nowrap}.pager{padding:8px 13px}
+dialog{width:min(650px,calc(100% - 26px));border:1px solid #93a79b;border-radius:6px;padding:14px;color:var(--ink);background:var(--pane)}dialog::backdrop{background:#172f40a6}#person-form{display:grid;gap:9px}#person-form h2{font:640 1.45rem/1.2 Georgia,serif}
+#person .section-head{padding:5px 8px}.dialog-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.dialog-actions>div{margin-left:auto;display:flex;gap:7px}
+#windows{display:grid;gap:7px;max-height:270px;overflow:auto;padding:3px 4px}.range{display:grid;grid-template-columns:1.3fr minmax(0,1fr) minmax(0,1fr) auto;gap:6px;align-items:end}
+#form-error{padding:6px 8px;font-size:.83rem}
+@media(max-width:730px){.frame{width:calc(100% - 28px)}.intro{align-items:flex-start;flex-direction:column;gap:9px}.workspace{grid-template-columns:minmax(0,1fr);gap:12px}.slot{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:6px 10px}.slot button{justify-self:start}.range{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}.range label:first-child{grid-column:1/-1}.pair{gap:7px}}</style>
+</head>
+<body>
+  <header class="mast"><div class="frame bar"><strong>WaktuTemu</strong><span>Rapat kelompok · offline</span></div></header>
+  <main class="frame">
+    <div class="intro">
+      <div><h1>Temukan waktu rapat</h1><p>Cocokkan ketersediaan untuk satu pertemuan dalam tujuh hari.</p></div>
+      <button id="example" class="secondary" type="button">Muat contoh fiktif</button>
+    </div>
+    <div class="workspace">
+      <aside class="setup">
+        <form id="plan" novalidate>
+          <h2>Rencana</h2>
+          <label>Judul rapat<input id="title" maxlength="80" required></label>
+          <label>Tanggal awal<input id="start" type="date" min="2000-01-01" max="2100-12-25" required></label>
+          <div class="pair">
+            <label>Durasi<select id="duration"></select></label>
+            <label>Zona semua jam<select id="zone"><option>WIB</option><option>WITA</option><option>WIT</option></select></label>
+          </div>
+          <button class="secondary" id="apply" type="submit">Terapkan rencana</button>
+          <p id="pending" hidden>Perubahan belum diterapkan.</p>
+        </form>
+        <section class="members" aria-labelledby="people">
+          <div class="section-head"><h2 id="people">Peserta <span id="member-count"></span></h2><button id="add" class="secondary" type="button">Tambah</button></div>
+          <p id="member-empty">Tambahkan peserta dan jam kosong mereka.</p>
+          <ul id="member-list"></ul>
+        </section>
+        <div class="filebar">
+          <input id="file" type="file" accept=".json,application/json" hidden>
+          <button id="restore" class="quiet" type="button">Buka JSON</button>
+          <button id="backup" class="quiet" type="button">Simpan JSON</button>
+        </div>
+      </aside>
+      <section class="results" aria-labelledby="options-title">
+        <header class="result-head">
+          <div><h2 id="options-title">Pilihan waktu</h2><p id="result-meta"></p></div>
+          <span id="result-zone"></span>
+        </header>
+        <p id="notice" role="status" aria-live="polite"></p>
+        <div id="filters" class="filters" hidden>
+          <label>Tanggal<select id="filter"></select></label>
+          <label class="check"><input id="near" type="checkbox"> Tampilkan opsi bentrok</label>
+        </div>
+        <div id="empty" class="empty"><p id="empty-title"></p><span id="empty-detail"></span></div>
+        <ol id="slots"></ol>
+        <div id="pager" class="pager" hidden><button id="more" class="secondary" type="button">Tampilkan lebih banyak</button></div>
+      </section>
+    </div>
+  </main>
+  <dialog id="person" aria-labelledby="person-title">
+    <form id="person-form" novalidate>
+      <h2 id="person-title"></h2>
+      <label>Nama peserta<input id="person-name" maxlength="36" required></label>
+      <label class="check"><input id="required" type="checkbox"> Peserta wajib hadir</label>
+      <div class="section-head"><h3>Jam tersedia</h3><button id="add-window" class="secondary" type="button">Tambah rentang</button></div>
+      <p class="small" id="window-help"></p>
+      <div id="windows"></div>
+      <p id="form-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button id="remove-person" class="quiet warn" type="button" hidden>Hapus peserta</button>
+        <div><button id="cancel" class="secondary" type="button">Batal</button><button class="primary" type="submit">Simpan peserta</button></div>
+      </div>
+    </form>
+  </dialog>
+  <script>
+'use strict';
+
+const Schedule = (() => {
+  const offsets = Object.freeze({ WIB: 420, WITA: 480, WIT: 540 });
+  const dayMs = 86400000;
+  const encoder = new TextEncoder();
+
+  function dateValue(date) {
+    if (typeof date !== 'string' || !/^(20\d{2}|2100)-\d\d-\d\d$/.test(date)) {
+      throw new Error('Tanggal harus berada pada tahun 2000–2100.');
+    }
+    const ms = Date.parse(date + 'T00:00:00Z');
+    if (!Number.isFinite(ms) || new Date(ms).toISOString().slice(0, 10) !== date) {
+      throw new Error('Tanggal awal tidak valid.');
+    }
+    return ms;
+  }
+
+  function dates(start) {
+    const first = dateValue(start);
+    return Array.from({ length: 7 }, (_, i) => new Date(first + i * dayMs).toISOString().slice(0, 10));
+  }
+
+  function word(value, limit, label) {
+    if (typeof value !== 'string' || !value.trim() || [...value.trim()].length > limit ||
+        /[\u0000-\u001f\u007f-\u009f\uD800-\uDFFF]/u.test(value)) {
+      throw new Error(label + ' harus berupa teks satu baris, maksimal ' + limit + ' karakter.');
+    }
+    return value.trim();
+  }
+
+  function valid(data) {
+    if (!data || data.version !== 1 || !Array.isArray(data.members) || data.members.length > 12 ||
+        typeof data.id !== 'string' || !/^[0-9a-f]{24}$/.test(data.id)) {
+      throw new Error('Format rencana tidak dikenal, atau peserta melebihi 12 orang.');
+    }
+    const title = word(data.title, 80, 'Judul rapat');
+    const week = dates(data.start);
+    if (data.start > "2100-12-25") throw new Error("Periode harus selesai sebelum 2101.");
+    if (typeof data.zone !== 'string' || !Object.hasOwn(offsets, data.zone)) throw new Error('Pilih WIB, WITA, atau WIT.');
+    if (!Number.isInteger(data.duration) || data.duration < 15 || data.duration > 180 || data.duration % 15) {
+      throw new Error('Pilih durasi 15–180 menit dalam kelipatan 15.');
+    }
+    const names = new Set();
+    const members = [];
+    for (const row of data.members) {
+      if (!row || typeof row.required !== 'boolean' || !Array.isArray(row.windows) || row.windows.length > 16) {
+        throw new Error('Setiap peserta memerlukan jenis kehadiran dan maksimal 16 rentang.');
+      }
+      const name = word(row.name, 36, 'Nama peserta');
+      const key = name.toLocaleLowerCase('id-ID');
+      if (names.has(key)) throw new Error('Nama peserta harus berbeda.');
+      names.add(key);
+      const windows = [];
+      for (const w of row.windows) {
+        if (!w || !week.includes(w.date) || !Number.isInteger(w.from) || !Number.isInteger(w.to) ||
+            w.from < 0 || w.to > 1439 || w.from >= w.to) {
+          throw new Error('Jadwal ' + name + ' harus berada dalam periode ini, dengan jam akhir lebih besar dari jam mulai.');
+        }
+        windows.push({ date: w.date, from: w.from, to: w.to });
+      }
+      windows.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0) || a.from - b.from || a.to - b.to);
+      members.push({ name, required: row.required, windows });
+    }
+    return { version: 1, id: data.id, title, start: data.start, duration: data.duration, zone: data.zone, members };
+  }
+
+  function merge(windows) {
+    const grouped = new Map();
+    for (const range of windows) {
+      if (!grouped.has(range.date)) grouped.set(range.date, []);
+      const day = grouped.get(range.date);
+      const tail = day.at(-1);
+      if (tail && tail.to >= range.from) tail.to = Math.max(tail.to, range.to);
+      else day.push({ from: range.from, to: range.to });
+    }
+    return grouped;
+  }
+
+  function proposals(input) {
+    const data = valid(input);
+    const indexes = data.members.map(m => merge(m.windows));
+    const fits = [], misses = [];
+    for (const date of dates(data.start)) {
+      for (let from = 0; from + data.duration <= 1439; from += 15) {
+        const to = from + data.duration;
+        const available = [], absent = [], missingRequired = [];
+        // A meeting must fit entirely inside the union of a person's windows.
+        indexes.forEach((index, i) => {
+          const row = data.members[i];
+          if (index.get(date)?.some(w => w.from <= from && to <= w.to)) available.push(row.name);
+          else {
+            absent.push(row.name);
+            if (row.required) missingRequired.push(row.name);
+          }
+        });
+        if (!available.length) continue;
+        const slot = { date, from, to, available, absent, missingRequired };
+        (missingRequired.length ? misses : fits).push(slot);
+      }
+    }
+    const compare = (a, b) => a.missingRequired.length - b.missingRequired.length ||
+      b.available.length - a.available.length || (a.date < b.date ? -1 : a.date > b.date ? 1 : a.from - b.from);
+    return { fits: fits.sort(compare), misses: misses.sort(compare) };
+  }
+
+  function icalDate(ms) {
+    return new Date(ms).toISOString().slice(0, 19).replace(/[-:]/g, '') + 'Z';
+  }
+
+  function fold(line) {
+    const out = [];
+    let part = '', bytes = 0;
+    for (const char of line) {
+      const size = encoder.encode(char).length;
+      if (bytes + size > 75) {
+        out.push(part);
+        part = ' ';
+        bytes = 1;
+      }
+      part += char;
+      bytes += size;
+    }
+    return out.concat(part).join('\r\n');
+  }
+
+  function calendar(input, selection, generatedAt) {
+    const data = valid(input);
+    const found = proposals(data).fits.find(slot => slot.date === selection.date && slot.from === selection.from);
+    if (!found) throw new Error('Pilihan sudah tidak memenuhi kehadiran wajib.');
+    const unix = minute => dateValue(found.date) + (minute - offsets[data.zone]) * 60000;
+    const safe = data.title.replace(/[\\,;]/g, char => '\\' + char);
+    const id = [data.id, found.date, found.from, data.duration, data.zone].join('-');
+    return [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//WaktuTemu//Rapat Kelompok//ID', 'BEGIN:VEVENT',
+      'UID:' + id + '@waktutemu.local', 'DTSTAMP:' + icalDate(generatedAt), 'SUMMARY:' + safe,
+      'DTSTART:' + icalDate(unix(found.from)), 'DTEND:' + icalDate(unix(found.to)),
+      'END:VEVENT', 'END:VCALENDAR'
+    ].map(fold).join('\r\n') + '\r\n';
+  }
+
+  return Object.freeze({ dates, valid, proposals, calendar });
+})();
+if (typeof module !== 'undefined') module.exports = Schedule;
+'use strict';
+
+(() => {
+  const by = id => document.getElementById(id);
+  const storage = 'waktutemu.plan.v1';
+  const uid = () => [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(16).padStart(2, '0')).join('');
+  const pretty = new Intl.DateTimeFormat('id-ID', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' });
+  const prettyDate = date => pretty.format(Date.parse(date + 'T00:00:00Z'));
+  const clock = n => String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0');
+  const minutes = value => {
+    if (!/^\d\d:\d\d$/.test(value)) return Number.NaN;
+    const [hour, min] = value.split(':').map(Number);
+    return hour * 60 + min;
+  };
+  const titleOf = { WIB: 'WIB · UTC+7', WITA: 'WITA · UTC+8', WIT: 'WIT · UTC+9' };
+  const base = { version: 1, id: uid(), title: 'Rapat kelompok',
+    start: new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10), duration: 30, zone: 'WITA', members: [] };
+  let state = Schedule.valid(base), result, personIndex = -1, limit = 8, dirty = false;
+  let generation = 0;
+
+  function el(tag, content, className) {
+    const item = document.createElement(tag);
+    if (content !== undefined) item.textContent = content;
+    if (className) item.className = className;
+    return item;
+  }
+
+  function option(value, label) {
+    const node = el('option', label);
+    node.value = value;
+    return node;
+  }
+
+  function notice(message = '', error = false) {
+    by('notice').textContent = message;
+    by('notice').dataset.error = String(error);
+  }
+
+  function updateDirty() {
+    const fields = ['title', 'start', 'duration', 'zone'];
+    dirty = fields.some(f => by(f).value !== String(state[f]));
+    by('pending').hidden = !dirty;
+    by('add').disabled = dirty || state.members.length >= 12;
+    for (const button of by('member-list').querySelectorAll('button')) button.disabled = dirty;
+    for (const button of by("slots").querySelectorAll("button")) button.disabled = dirty;
+  }
+
+  function commit(candidate, message) {
+    const checked = Schedule.valid(candidate);
+    state = checked;
+    generation++;
+    try {
+      localStorage.setItem(storage, JSON.stringify(checked));
+      notice(message);
+    } catch {
+      notice(message + ' Browser tidak dapat menyimpan. Unduh JSON sebelum menutup halaman.', true);
+    }
+    limit = 8;
+    render();
+  }
+
+  function render() {
+    const week = Schedule.dates(state.start);
+    const oldFilter = by('filter').value;
+    for (const id of ['title', 'start', 'duration', 'zone']) by(id).value = state[id];
+    by('filter').replaceChildren(option('', 'Semua tanggal'), ...week.map(date => option(date, prettyDate(date))));
+    if (week.includes(oldFilter)) by('filter').value = oldFilter;
+    by('member-count').textContent = '· ' + state.members.length;
+    by('member-empty').hidden = state.members.length > 0;
+    by('member-list').replaceChildren(...state.members.map((person, index) => {
+      const row = el('li');
+      const button = el('button', undefined, 'member');
+      button.type = 'button';
+      button.append(el('span', person.name), el('small', (person.required ? 'Wajib' : 'Opsional') + ' · ' + person.windows.length + ' rentang'));
+      button.addEventListener('click', () => openPerson(index));
+      row.append(button);
+      return row;
+    }));
+    updateDirty();
+    result = Schedule.proposals(state);
+    by('result-zone').textContent = titleOf[state.zone];
+    by('result-meta').textContent = state.duration + ' menit · awal tiap 15 menit · ' + prettyDate(week[0]) + ' – ' + prettyDate(week.at(-1)) +
+      ' · ' + result.fits.length + ' pilihan cocok';
+    by('filters').hidden = !state.members.length;
+    renderResults();
+  }
+
+  function renderResults() {
+    const date = by('filter').value;
+    const candidates = by('near').checked ? result.fits.concat(result.misses) : result.fits;
+    const filtered = date ? candidates.filter(slot => slot.date === date) : candidates;
+    by('empty').hidden = filtered.length !== 0;
+    by('empty-title').textContent = state.members.length ? 'Belum ada waktu yang cocok' : 'Belum ada peserta';
+    by('empty-detail').textContent = state.members.length
+      ? 'Tambah jam kosong, kurangi durasi, atau tinjau opsi bentrok.'
+      : 'Tambahkan jam kosong peserta atau muat contoh fiktif.';
+    by('slots').replaceChildren(...filtered.slice(0, limit).map(slot => {
+      const row = el('li', undefined, 'slot');
+      const conflict = slot.missingRequired.length > 0;
+      row.dataset.conflict = String(conflict);
+      const info = el('div');
+      info.append(el('small', prettyDate(slot.date)), el('div', clock(slot.from) + '–' + clock(slot.to), 'slot-time'));
+      const summary = el('div');
+      summary.append(el('strong', slot.available.length + '/' + state.members.length + ' tersedia'),
+        el('p', 'Bisa hadir: ' + slot.available.join(', ')));
+      if (conflict) summary.append(el('p', 'Wajib bentrok: ' + slot.missingRequired.join(', '), 'conflict'));
+      else if (slot.absent.length) summary.append(el('p', 'Opsional bentrok: ' + slot.absent.join(', ')));
+      row.append(info, summary);
+      if (!conflict) {
+        const action = el('button', 'Unduh .ics', 'primary');
+        action.type = 'button';
+        action.disabled = dirty;
+        action.addEventListener('click', () => {
+          try {
+            download(Schedule.calendar(state, slot, Date.now()), 'waktutemu.ics', 'text/calendar;charset=utf-8');
+            notice('Opsi ' + prettyDate(slot.date) + ' pukul ' + clock(slot.from) + ' ' + state.zone + ' diekspor.');
+          } catch (error) {
+            notice(error.message, true);
+          }
+        });
+        row.append(action);
+      }
+      return row;
+    }));
+    by('pager').hidden = filtered.length <= limit;
+  }
+
+  function download(text, name, type) {
+    const url = URL.createObjectURL(new Blob([text], { type }));
+    const anchor = el('a');
+    anchor.href = url;
+    anchor.download = name;
+    anchor.click();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+
+  function windowRow(entry) {
+    const row = el('div', undefined, 'range');
+    const date = el('select');
+    const planDates = Schedule.dates(state.start);
+    date.replaceChildren(...planDates.map(day => option(day, prettyDate(day))));
+    date.value = entry?.date ?? state.start;
+    const from = el('input'), to = el('input');
+    from.type = to.type = 'time';
+    from.value = entry ? clock(entry.from) : '09:00';
+    to.value = entry ? clock(entry.to) : '10:00';
+    for (const [text, field] of [['Tanggal', date], ['Mulai', from], ['Sampai', to]]) {
+      const label = el('label', text);
+      label.append(field);
+      row.append(label);
+    }
+    const remove = el('button', 'Hapus', 'quiet warn');
+    remove.type = 'button';
+    remove.setAttribute('aria-label', 'Hapus rentang ini');
+    remove.addEventListener('click', () => { row.remove(); updateWindows(); by('add-window').focus(); });
+    row.append(remove);
+    return row;
+  }
+
+  function updateWindows() {
+    const count = by('windows').children.length;
+    by('add-window').disabled = count >= 16;
+    by('window-help').textContent = !count ? 'Tanpa rentang, peserta dianggap belum tersedia.' :
+      count + ' dari 16 rentang · semua jam mengikuti ' + state.zone + '.';
+  }
+
+  function openPerson(index) {
+    if (dirty) return;
+    personIndex = index;
+    const person = state.members[index];
+    by('person-title').textContent = person ? 'Ubah peserta' : 'Tambah peserta';
+    by('person-name').value = person?.name ?? '';
+    by('required').checked = person?.required ?? true;
+    by('form-error').hidden = true;
+    by('remove-person').hidden = !person;
+    by('windows').replaceChildren(...(person ? person.windows.map(windowRow) : [windowRow()]));
+    updateWindows();
+    by('person').showModal();
+    by('person-name').focus();
+  }
+
+  by('duration').replaceChildren(...Array.from({ length: 12 }, (_, i) => option(15 * (i + 1), 15 * (i + 1) + ' menit')));
+  by('plan').addEventListener('input', updateDirty);
+  by('plan').addEventListener('submit', event => {
+    event.preventDefault();
+    try {
+      const start = by('start').value;
+      const dates = Schedule.dates(start);
+      const updated = { ...state, title: by('title').value, start, duration: Number(by('duration').value), zone: by('zone').value,
+        members: state.members.map(m => ({ ...m, windows: m.windows.filter(w => dates.includes(w.date)) })) };
+      const removed = state.members.reduce((sum, m, i) => sum + m.windows.length - updated.members[i].windows.length, 0);
+      const validated = Schedule.valid(updated);
+      if (removed && !confirm('Tanggal baru akan membuang ' + removed + ' rentang di luar periode. Lanjutkan?')) return;
+      commit(validated, 'Rencana diterapkan.');
+    } catch (error) {
+      notice(error.message, true);
+    }
+  });
+  by('add').addEventListener('click', () => openPerson(-1));
+  by('add-window').addEventListener('click', () => {
+    const row = windowRow();
+    by('windows').append(row);
+    updateWindows();
+    row.querySelector('select').focus();
+  });
+  by('cancel').addEventListener('click', () => by('person').close());
+  by('person-form').addEventListener('submit', event => {
+    event.preventDefault();
+    try {
+      const windows = [...by('windows').children].map(row => {
+        const [from, to] = row.querySelectorAll('input');
+        return { date: row.querySelector('select').value, from: minutes(from.value), to: minutes(to.value) };
+      });
+      const member = { name: by('person-name').value, required: by('required').checked, windows };
+      const members = state.members.slice();
+      if (personIndex < 0) members.push(member);
+      else members[personIndex] = member;
+      commit({ ...state, members }, 'Jam tersedia disimpan.');
+      by('person').close();
+      by('add').focus();
+    } catch (error) {
+      by('form-error').textContent = error.message;
+      by('form-error').hidden = false;
+    }
+  });
+  by('remove-person').addEventListener('click', () => {
+    if (personIndex < 0 || !confirm('Hapus peserta ini dan ketersediaannya?')) return;
+    const members = state.members.filter((_, i) => i !== personIndex);
+    commit({ ...state, members }, 'Peserta dihapus.');
+    by('person').close();
+    by('add').focus();
+  });
+
+  by('example').addEventListener('click', () => {
+    if ((dirty || state.members.length) && !confirm('Ganti rencana saat ini dengan contoh fiktif?')) return;
+    const start = '2026-12-08', next = '2026-12-09';
+    const span = (date, from, to) => ({ date, from, to });
+    commit({ ...state, id: uid(), title: 'Reviu tugas kelompok', start, duration: 30, zone: 'WITA', members: [
+      { name: 'Rani', required: true, windows: [span(start, 540, 660), span(next, 960, 1020)] },
+      { name: 'Dimas', required: true, windows: [span(start, 570, 630), span(next, 990, 1080)] },
+      { name: 'Sari', required: false, windows: [span(start, 600, 660)] }
+    ] }, 'Contoh fiktif dimuat. Semua jam memakai WITA.');
+  });
+  by('restore').addEventListener('click', () => by('file').click());
+  by('backup').addEventListener('click', () => download(JSON.stringify(state, null, 2) + '\n', 'waktutemu.json', 'application/json'));
+  by('file').addEventListener('change', async event => {
+    const file = event.target.files[0];
+    event.target.value = '';
+    if (!file) return;
+    const expected = generation;
+    try {
+      if (file.size > 64 * 1024) throw new Error('Cadangan melebihi 64 KiB.');
+      const next = Schedule.valid(JSON.parse(await file.text()));
+      if (expected !== generation) throw new Error('Rencana berubah selama pembacaan. Pilih ulang cadangan.');
+      if ((dirty || state.members.length) && !confirm('Ganti rencana saat ini dengan isi cadangan?')) return;
+      commit(next, 'Cadangan dipulihkan.');
+    } catch (error) {
+      notice('Cadangan ditolak. ' + (error instanceof SyntaxError ? 'Berkas bukan JSON yang valid.' : error.message), true);
+    }
+  });
+  for (const id of ['filter', 'near']) by(id).addEventListener('change', () => { limit = 8; renderResults(); });
+  by('more').addEventListener('click', () => { limit += 8; renderResults(); });
+
+  try {
+    const saved = localStorage.getItem(storage);
+    if (saved) state = Schedule.valid(JSON.parse(saved));
+  } catch {
+    notice('Simpanan tidak terbaca. Muat cadangan JSON atau buat rencana baru.', true);
+  }
+  render();
+})();
+  </script>
+</body>
+</html>
